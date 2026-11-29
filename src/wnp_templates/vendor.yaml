@@ -10,7 +10,7 @@ vendor_dependencies:
     description: "Anime.js animation library (IIFE version)"
 
   typed.min.js:
-    url: "https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
+    url: "https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"
     description: "Typed.js - A JavaScript library for creating typewriter effects"
 
   bebas-neue.woff2:
