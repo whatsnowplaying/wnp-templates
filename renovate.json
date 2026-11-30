@@ -37,6 +37,13 @@
       "prBodyNotes": [
         "Check the `unicode-range` values in `template-src/components/css/vendor-fonts.css` against each package's `400.css` for this version, and add or remove subsets to match."
       ]
+    },
+    {
+      "description": "typed.js 3.x is GPL-3.0; stay on the MIT-licensed 2.x line",
+      "matchPackageNames": [
+        "typed.js"
+      ],
+      "allowedVersions": "<3"
     }
   ]
 }
