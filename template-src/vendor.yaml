@@ -6,8 +6,8 @@ vendor_dependencies:
     description: "jQuery JavaScript library"
 
   anime.min.js:
-    url: "https://cdn.jsdelivr.net/npm/animejs@4.1.1/lib/anime.iife.min.js"
-    description: "Anime.js animation library (IIFE version)"
+    url: "https://cdn.jsdelivr.net/npm/animejs@4.5.0/dist/bundles/anime.umd.min.js"
+    description: "Anime.js animation library (UMD version)"
 
   typed.min.js:
     url: "https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
