@@ -88,7 +88,9 @@ _USER_BLOCK_RE = re.compile(
     r'<style[^>]+id=["\']' + _USER_STYLE_ID + r'["\'][^>]*>.*?</style>',
     re.DOTALL | re.IGNORECASE,
 )
-_CSS_KEY_RE = re.compile(r"^wnp-[\w-]+$")
+_CSS_KEY_RE = re.compile(r"wnp-[\w-]+")
+# Characters that could end the declaration, the :root rule, or the <style> block.
+_CSS_VALUE_BAD_RE = re.compile(r"[<;{}\\\x00-\x1f\x7f]")
 
 _FAMILIES_YAML: pathlib.Path = pathlib.Path(__file__).parent / "families.yaml"
 
@@ -200,10 +202,11 @@ def get_user_colors(template_path: pathlib.Path) -> dict[str, str]:
 def _build_user_style_block(colors: dict[str, str]) -> str:
     lines = ["    :root {"]
     for name, value in colors.items():
-        if not _CSS_KEY_RE.match(name):
+        if not _CSS_KEY_RE.fullmatch(name):
             raise ValueError(f"Invalid CSS variable name: {name!r}")
-        safe_value = value.replace("</", "")
-        lines.append(f"        --{name}: {safe_value};")
+        if not isinstance(value, str) or _CSS_VALUE_BAD_RE.search(value):
+            raise ValueError(f"Invalid CSS variable value for {name}: {value!r}")
+        lines.append(f"        --{name}: {value};")
     lines.append("    }")
     inner = "\n".join(lines)
     return f'<style id="{_USER_STYLE_ID}">\n{inner}\n    </style>'
